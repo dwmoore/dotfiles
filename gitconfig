@@ -16,7 +16,7 @@
   excludesfile = ~/.gitignore
   autocrlf = input
 [merge]
-  ff = only
+  # ff = only
 [commit]
   template = ~/.gitmessage
 [fetch]
@@ -25,3 +25,8 @@
   autosquash = true
 [include]
   path = ~/.gitconfig.local
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
